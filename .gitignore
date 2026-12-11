@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 수업 영상 (용량이 커서 GitHub에 올리지 않아요)
+*.mp4
