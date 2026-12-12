@@ -17,3 +17,16 @@ const VALUES: readonly string[] = BODY_PARTS.map((p) => p.value);
 export function isBodyPart(value: string): value is BodyPart {
   return VALUES.includes(value);
 }
+
+// 부위별 목록 주소(/parts/[part])에 쓸 수 있는 값: 부위 7개 + "all"(전체 보기)
+export const ALL_PARTS = "all";
+export type PartFilter = BodyPart | typeof ALL_PARTS;
+
+export function isPartFilter(value: string): value is PartFilter {
+  return value === ALL_PARTS || isBodyPart(value);
+}
+
+export function partFilterLabel(filter: PartFilter): string {
+  if (filter === ALL_PARTS) return "전체 보기";
+  return BODY_PARTS.find((p) => p.value === filter)!.label;
+}
