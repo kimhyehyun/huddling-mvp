@@ -63,9 +63,14 @@ async function PartList({ part }: { part: string }) {
       {exercises && exercises.length > 0 && (
         <ul className="flex flex-col divide-y divide-gray-300 border-y border-gray-300">
           {exercises.map((exercise) => (
-            // 누르면 카드 보기로 가는 건 S4에서 만들어요.
-            <li key={exercise.id} className="py-4 text-xl">
-              {exercise.name}
+            // 누르면 카드 보기로 가요. from: [목록으로]가 이 목록으로 돌아오게
+            <li key={exercise.id}>
+              <Link
+                href={`/cards/${exercise.id}?from=${part}`}
+                className="block py-4 text-xl"
+              >
+                {exercise.name}
+              </Link>
             </li>
           ))}
         </ul>
