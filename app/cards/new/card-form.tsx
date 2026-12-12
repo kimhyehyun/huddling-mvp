@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState, type FormEvent } from "react";
 import { BODY_PARTS } from "@/lib/body-parts";
+import { PHOTO_ACCEPT, MAX_PHOTO_LABEL, photoProblem } from "@/lib/photos";
 import { createExercise, type CardFormState } from "../actions";
 
 const initialState: CardFormState = {
@@ -17,12 +18,25 @@ export function CardForm() {
     initialState,
   );
   const { values } = state;
+  // 보내기 전에 브라우저에서 찾은 사진 문제 (큰 사진은 서버로 보내지도 않아요)
+  const [photoMessage, setPhotoMessage] = useState("");
+
+  function checkPhoto(event: FormEvent<HTMLFormElement>) {
+    const photo = new FormData(event.currentTarget).get("photo");
+    const problem =
+      photo instanceof File && photo.size > 0 ? photoProblem(photo) : "";
+    setPhotoMessage(problem);
+    if (problem) event.preventDefault(); // 저장하지 않아요
+  }
+
+  const message = photoMessage || state.message;
 
   return (
     // key: 오류로 돌아올 때마다 폼을 다시 그려서, 적은 내용을 다시 채워요
     <form
       key={JSON.stringify(values)}
       action={formAction}
+      onSubmit={checkPhoto}
       className="flex w-full flex-col gap-5"
     >
       <label className="flex flex-col gap-1 text-lg">
@@ -72,9 +86,22 @@ export function CardForm() {
         />
       </label>
 
-      {state.message && (
+      <label className="flex flex-col gap-1 text-lg">
+        사진 (1장, {MAX_PHOTO_LABEL} 이하, 비워도 됨)
+        <input
+          type="file"
+          name="photo"
+          accept={PHOTO_ACCEPT}
+          className="text-base"
+        />
+        <span className="text-sm text-gray-600">
+          저장하다 오류가 나면 사진은 다시 골라 주세요.
+        </span>
+      </label>
+
+      {message && (
         <p aria-live="polite" className="text-red-600">
-          {state.message}
+          {message}
         </p>
       )}
 

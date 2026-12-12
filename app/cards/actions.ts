@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { isBodyPart } from "@/lib/body-parts";
+import { PHOTO_BUCKET, PHOTO_TYPES, photoProblem } from "@/lib/photos";
 
 // 화면에 돌려줄 값: 오류 문구 + 적은 내용(오류가 나도 다시 채우려고)
 export type CardFormState = {
@@ -44,13 +45,43 @@ export async function createExercise(
     return { message: "부위를 하나 이상 골라 주세요.", values };
   }
 
-  // 3) 저장. 주인(user_id)은 화면에서 받지 않고 로그인한 사람으로 넣어요.
+  // 3) 사진 (비워도 됨). 크기·종류 확인 (S7, decisions 9)
+  const photoEntry = formData.get("photo");
+  const photo =
+    photoEntry instanceof File && photoEntry.size > 0 ? photoEntry : null;
+  if (photo) {
+    const problem = photoProblem(photo);
+    if (problem) return { message: problem, values };
+  }
+
+  // 카드 번호를 서버에서 먼저 정해요. 사진 파일 이름에 써야 해서요.
+  const exerciseId = crypto.randomUUID();
+
+  // 4) 사진을 비공개 칸에 "내 user_id/카드 id.확장자"로 올리기
+  let photoPath: string | null = null;
+  if (photo) {
+    photoPath = `${user.id}/${exerciseId}.${PHOTO_TYPES[photo.type]}`;
+    const { error: uploadError } = await supabase.storage
+      .from(PHOTO_BUCKET)
+      .upload(photoPath, photo, { contentType: photo.type, upsert: false });
+    if (uploadError) {
+      console.error("[createExercise:photo]", uploadError.message);
+      return {
+        message: "사진을 올리지 못했어요. 잠시 뒤 다시 해 주세요.",
+        values,
+      };
+    }
+  }
+
+  // 5) 저장. 주인(user_id)은 화면에서 받지 않고 로그인한 사람으로 넣어요.
   const { error } = await supabase.from("exercises").insert({
+    id: exerciseId,
     user_id: user.id,
     name: values.name,
     body_parts: bodyParts,
     description: values.description || null,
     caution: values.caution || null,
+    photo_path: photoPath,
   });
 
   if (error) {

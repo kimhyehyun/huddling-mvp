@@ -43,7 +43,7 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
   // 내 카드 1장 읽기. 남의 카드는 RLS 때문에 결과가 없어요 → "찾을 수 없어요"
   const { data: card, error } = await supabase
     .from("exercises")
-    .select("id, name, body_parts, description, caution")
+    .select("id, name, body_parts, description, caution, photo_path")
     .eq("id", id)
     .maybeSingle();
 
@@ -72,6 +72,17 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
       <Link href={`/parts/${backTo}`} className="underline">
         ← 목록으로
       </Link>
+
+      {/* 사진 (S7). 주소를 열 때마다 서버가 내 카드인지 확인해요. 없으면 안 보여요. */}
+      {card.photo_path && (
+        // next/image는 로그인 쿠키 없이 사진을 가져와서 못 써요. 그래서 기본 img를 써요.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={`/cards/${card.id}/photo`}
+          alt={`${card.name} 동작 사진`}
+          className="w-full rounded border border-gray-300"
+        />
+      )}
 
       <header className="flex flex-col gap-2">
         <h1 className="text-3xl font-bold">{card.name}</h1>
