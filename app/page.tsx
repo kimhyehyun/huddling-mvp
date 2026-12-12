@@ -1,45 +1,40 @@
 import { Suspense } from "react";
-import { connection } from "next/server";
+import { redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { signOut } from "./auth/actions";
 
-// S0 연결 확인용 화면 (확인이 끝나면 S1에서 지워요)
-async function checkSupabase(): Promise<"ok" | "no-env" | "fail"> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-  if (!url || !key) return "no-env";
+// 로그인한 사람을 읽어요. 쿠키를 읽으므로 <Suspense> 안에서만 써요 (cacheComponents 규칙).
+async function CurrentUser() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
 
-  try {
-    // 로그인 설정 주소에 공개용 키로 물어봐요. 주소와 키가 맞으면 200이 와요.
-    const res = await fetch(`${url}/auth/v1/settings`, {
-      headers: { apikey: key },
-      cache: "no-store",
-    });
-    return res.ok ? "ok" : "fail";
-  } catch {
-    return "fail";
-  }
+  // proxy가 먼저 막지만, 화면에서도 한 번 더 확인해요.
+  if (!user) redirect("/login");
+
+  return (
+    <div className="flex flex-col items-center gap-4">
+      <p className="text-lg">로그인됨: {user.email}</p>
+      <form action={signOut}>
+        <button
+          type="submit"
+          className="rounded border border-gray-400 px-4 py-2 text-lg"
+        >
+          로그아웃
+        </button>
+      </form>
+    </div>
+  );
 }
 
-async function SupabaseStatus() {
-  await connection(); // 접속할 때마다 새로 확인해요
-  const status = await checkSupabase();
-
-  const message = {
-    ok: "✅ Supabase 연결됨",
-    "no-env": "⚠️ 환경 변수가 없어요 (.env.local 또는 Vercel 설정 확인)",
-    fail: "❌ Supabase 연결 실패 (주소나 키 확인)",
-  }[status];
-
-  return <p className="text-center text-lg">{message}</p>;
-}
-
+// 홈. 부위 버튼 등은 S3에서 채워요.
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6">
-      <h1 className="text-center text-3xl font-semibold tracking-tight">
-        운동복습핏
-      </h1>
-      <Suspense fallback={<p className="text-center text-lg">확인 중…</p>}>
-        <SupabaseStatus />
+    <main className="flex flex-1 flex-col items-center justify-center gap-6 p-6">
+      <h1 className="text-3xl font-semibold">운동복습핏</h1>
+      <Suspense fallback={<p className="text-lg">확인 중…</p>}>
+        <CurrentUser />
       </Suspense>
     </main>
   );

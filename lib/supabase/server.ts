@@ -20,7 +20,7 @@ export async function createClient() {
               cookieStore.set(name, value, options),
             );
           } catch {
-            // Server Component에서는 쿠키를 쓸 수 없어요. 로그인 유지는 S1에서 처리해요.
+            // Server Component에서는 쿠키를 쓸 수 없어요. 로그인 유지는 proxy.ts가 처리해요.
           }
         },
       },
