@@ -8,6 +8,7 @@ import {
   partFilterLabel,
   type PartFilter,
 } from "@/lib/body-parts";
+import { byLongestAgo, daysSince, lastDoneLabel } from "@/lib/last-done";
 
 // 부위별 운동 목록 (/parts/legs, /parts/all 등).
 // 주소 값(params)과 쿠키를 읽으므로 <Suspense> 안에서 처리해요 (cacheComponents 규칙).
@@ -67,9 +68,13 @@ async function PartList({ part }: { part: string }) {
             <li key={exercise.id}>
               <Link
                 href={`/cards/${exercise.id}?from=${part}`}
-                className="block py-4 text-xl"
+                className="flex items-center justify-between gap-3 py-4"
               >
-                {exercise.name}
+                <span className="text-xl">{exercise.name}</span>
+                {/* 마지막으로 한 날 (S6, 지킬 것 1) */}
+                <span className="shrink-0 text-lg text-gray-600">
+                  {lastDoneLabel(exercise.days)}
+                </span>
               </Link>
             </li>
           ))}
@@ -81,11 +86,14 @@ async function PartList({ part }: { part: string }) {
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
+// 내 카드 + 카드마다 가장 늦은 체크 날짜 1개를 읽어서, 마지막으로 한 날 순서로 돌려줘요 (S6).
+// RLS 때문에 내 카드·내 기록만 와요.
 async function readExercises(supabase: Supabase, part: PartFilter) {
   let query = supabase
     .from("exercises")
-    .select("id, name")
-    .order("name", { ascending: true });
+    .select("id, name, workout_logs(done_on)")
+    .order("done_on", { referencedTable: "workout_logs", ascending: false })
+    .limit(1, { referencedTable: "workout_logs" });
 
   // 전체 보기가 아니면, body_parts 목록에 그 부위가 들어 있는 카드만
   if (part !== ALL_PARTS) {
@@ -97,5 +105,14 @@ async function readExercises(supabase: Supabase, part: PartFilter) {
     console.error("[readExercises]", error.code, error.message);
     return null;
   }
-  return data;
+
+  return data
+    .map((row) => ({
+      id: row.id as string,
+      name: row.name as string,
+      days: daysSince(
+        (row.workout_logs as { done_on: string }[])[0]?.done_on ?? null,
+      ),
+    }))
+    .sort(byLongestAgo);
 }
