@@ -7,6 +7,8 @@ import {
   BODY_PARTS,
   isPartFilter,
 } from "@/lib/body-parts";
+import { todayInSeoul } from "@/lib/today";
+import { CheckButton } from "./check-button";
 
 // 카드 번호(uuid) 모양인지 확인. 모양이 다르면 DB에 묻지 않고 "찾을 수 없어요".
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -51,6 +53,14 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
   }
   if (!card) notFound();
 
+  // 오늘(한국 날짜) 이 카드를 체크했는지 (S5)
+  const { data: todayLog } = await supabase
+    .from("workout_logs")
+    .select("id")
+    .eq("exercise_id", card.id)
+    .eq("done_on", todayInSeoul())
+    .maybeSingle();
+
   // [목록으로]: 넘어온 목록으로, 모르면 전체 보기로
   const backTo = isPartFilter(from) ? from : ALL_PARTS;
   const partLabels = BODY_PARTS.filter((p) =>
@@ -84,6 +94,9 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
           <p className="whitespace-pre-wrap text-xl">{card.description}</p>
         </section>
       )}
+
+      {/* 카드 아래 큰 버튼 (S5) */}
+      <CheckButton exerciseId={card.id} doneToday={Boolean(todayLog)} />
     </article>
   );
 }
