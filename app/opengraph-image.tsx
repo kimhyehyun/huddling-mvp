@@ -34,7 +34,7 @@ export default function Image() {
         }}
       >
         <div style={{ fontSize: 32, fontWeight: 500, color: "#9ba1a9" }}>
-          PT 받고 혼자서도 헬스장 가는 사람을 위한
+          트레이너에게 배운 운동을 모아 두는 내 PT 노트
         </div>
         <div style={{ fontSize: 104, fontWeight: 800, marginTop: 16 }}>운동복습핏</div>
         <div style={{ fontSize: 40, fontWeight: 500, marginTop: 24, lineHeight: 1.4 }}>

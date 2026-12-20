@@ -133,7 +133,7 @@ export default function WelcomePage() {
       <section className="mx-auto grid w-full max-w-5xl items-center gap-10 px-5 pt-20 pb-16 md:grid-cols-2 md:pt-24 md:pb-20">
         <div className="flex flex-col items-start gap-6">
           <p className="text-item text-muted-foreground">
-            PT 받고 혼자서도 헬스장 가는 사람을 위한
+            트레이너에게 배운 운동을 모아 두는 내 PT 노트
           </p>
           <h1 className="text-display">{TITLE}</h1>
           <p className="max-w-xl text-heading font-normal">{DESCRIPTION}</p>
