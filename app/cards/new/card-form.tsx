@@ -7,6 +7,7 @@ import { PHOTO_ACCEPT, MAX_PHOTO_LABEL, photoProblem } from "@/lib/photos";
 import {
   createExercise,
   updateExercise,
+  type CardFormField,
   type CardFormState,
 } from "../actions";
 import { Button } from "@/components/ui/button";
@@ -58,7 +59,13 @@ export function CardForm({
     if (problem) event.preventDefault(); // 저장하지 않아요
   }
 
+  // 오류가 난 칸 (브라우저에서 찾은 사진 문제가 먼저)
+  const field: CardFormField | undefined = photoMessage ? "photo" : state.field;
   const message = photoMessage || state.message;
+  // 칸 아래에 보일 문구 / [저장] 위에 보일 문구 (칸과 상관없는 오류)
+  const fieldMessage = (name: CardFormField) =>
+    field === name ? message : "";
+  const formMessage = field ? "" : message;
 
   return (
     // key: 오류로 돌아올 때마다 폼을 다시 그려서, 적은 내용을 다시 채워요
@@ -73,11 +80,18 @@ export function CardForm({
         <Input
           name="name"
           defaultValue={values.name}
+          aria-invalid={field === "name" || undefined}
+          aria-describedby={field === "name" ? "name-error" : undefined}
           className="h-12 text-body"
         />
+        <FieldError id="name-error" message={fieldMessage("name")} />
       </label>
 
-      <fieldset className="flex flex-col gap-2">
+      <fieldset
+        aria-invalid={field === "body_parts" || undefined}
+        aria-describedby={field === "body_parts" ? "body-parts-error" : undefined}
+        className="group/parts flex flex-col gap-2"
+      >
         <legend className="mb-1 text-caption text-muted-foreground">
           부위 (하나 이상)
         </legend>
@@ -86,7 +100,7 @@ export function CardForm({
           {BODY_PARTS.map((part) => (
             <label
               key={part.value}
-              className="flex h-14 cursor-pointer items-center justify-center rounded-lg bg-secondary text-item text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+              className="flex h-14 cursor-pointer items-center justify-center rounded-lg border border-transparent bg-secondary text-item group-aria-invalid/parts:border-destructive text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             >
               <input
                 type="checkbox"
@@ -99,6 +113,7 @@ export function CardForm({
             </label>
           ))}
         </div>
+        <FieldError id="body-parts-error" message={fieldMessage("body_parts")} />
       </fieldset>
 
       <label className="flex flex-col gap-1">
@@ -131,16 +146,19 @@ export function CardForm({
           type="file"
           name="photo"
           accept={PHOTO_ACCEPT}
-          className="text-body text-muted-foreground file:mr-3 file:h-12 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:text-button file:text-secondary-foreground"
+          aria-invalid={field === "photo" || undefined}
+          aria-describedby={field === "photo" ? "photo-error" : undefined}
+          className="text-body text-muted-foreground file:mr-3 file:h-12 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:text-button file:text-secondary-foreground aria-invalid:file:outline aria-invalid:file:outline-1 aria-invalid:file:outline-destructive"
         />
+        <FieldError id="photo-error" message={fieldMessage("photo")} />
         <span className="text-caption text-muted-foreground">
           저장하다 오류가 나면 사진은 다시 골라 주세요.
         </span>
       </label>
 
-      {message && (
+      {formMessage && (
         <p aria-live="polite" className="text-caption text-destructive">
-          {message}
+          {formMessage}
         </p>
       )}
 
@@ -157,5 +175,15 @@ export function CardForm({
         {isEdit ? "취소" : "홈으로"}
       </Button>
     </form>
+  );
+}
+
+// 칸 바로 아래 오류 문구 (design.md 3-4)
+function FieldError({ id, message }: { id: string; message: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} aria-live="polite" className="text-caption text-destructive">
+      {message}
+    </p>
   );
 }

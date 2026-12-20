@@ -6,9 +6,14 @@ import { createClient } from "@/lib/supabase/server";
 import { isBodyPart } from "@/lib/body-parts";
 import { PHOTO_BUCKET, PHOTO_TYPES, photoProblem } from "@/lib/photos";
 
-// 화면에 돌려줄 값: 오류 문구 + 적은 내용(오류가 나도 다시 채우려고)
+// 오류가 난 칸. 화면이 그 칸 테두리를 빨갛게 하고 칸 바로 아래에 문구를 보여요 (design.md 3-4)
+// 없으면 칸과 상관없는 오류 → [저장] 버튼 위에 보여요
+export type CardFormField = "name" | "body_parts" | "photo";
+
+// 화면에 돌려줄 값: 오류 문구 + 오류 난 칸 + 적은 내용(오류가 나도 다시 채우려고)
 export type CardFormState = {
   message: string;
+  field?: CardFormField;
   values: {
     name: string;
     bodyParts: string[];
@@ -30,11 +35,15 @@ function readCardForm(formData: FormData) {
   };
 
   if (!values.name) {
-    return { values, message: "운동 이름을 적어 주세요." } as const;
+    return { values, field: "name", message: "운동 이름을 적어 주세요." } as const;
   }
   const bodyParts = [...new Set(values.bodyParts)].filter(isBodyPart);
   if (bodyParts.length === 0 || bodyParts.length !== values.bodyParts.length) {
-    return { values, message: "부위를 하나 이상 골라 주세요." } as const;
+    return {
+      values,
+      field: "body_parts",
+      message: "부위를 하나 이상 골라 주세요.",
+    } as const;
   }
 
   // 사진 (비워도 됨). 크기·종류 확인 (S7, decisions 9)
@@ -43,7 +52,7 @@ function readCardForm(formData: FormData) {
     photoEntry instanceof File && photoEntry.size > 0 ? photoEntry : null;
   if (photo) {
     const problem = photoProblem(photo);
-    if (problem) return { values, message: problem } as const;
+    if (problem) return { values, field: "photo", message: problem } as const;
   }
 
   return { values, message: "", bodyParts, photo } as const;
@@ -81,7 +90,9 @@ export async function createExercise(
   const user = await requireUser(supabase);
 
   const form = readCardForm(formData);
-  if (form.message) return { message: form.message, values: form.values };
+  if (form.message) {
+    return { message: form.message, field: form.field, values: form.values };
+  }
   const { values, bodyParts, photo } = form;
 
   // 카드 번호를 서버에서 먼저 정해요. 사진 파일 이름에 써야 해서요.
@@ -93,6 +104,7 @@ export async function createExercise(
     photoPath = `${user.id}/${exerciseId}.${PHOTO_TYPES[photo.type]}`;
     if (!(await uploadPhoto(supabase, photoPath, photo, false))) {
       return {
+        field: "photo",
         message: "사진을 올리지 못했어요. 잠시 뒤 다시 해 주세요.",
         values,
       };
@@ -131,7 +143,9 @@ export async function updateExercise(
   const user = await requireUser(supabase);
 
   const form = readCardForm(formData);
-  if (form.message) return { message: form.message, values: form.values };
+  if (form.message) {
+    return { message: form.message, field: form.field, values: form.values };
+  }
   const { values, bodyParts, photo } = form;
 
   // 내 카드인지 확인 (남의 카드는 RLS 때문에 결과가 없어요)
@@ -150,6 +164,7 @@ export async function updateExercise(
     photoPath ??= `${user.id}/${card.id}.${PHOTO_TYPES[photo.type]}`;
     if (!(await uploadPhoto(supabase, photoPath, photo, overwrite))) {
       return {
+        field: "photo",
         message: "사진을 올리지 못했어요. 잠시 뒤 다시 해 주세요.",
         values,
       };
