@@ -1,26 +1,113 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/*
+  디자인 토큰 (docs/design.md 2번).
+  shadcn/ui 컴포넌트는 그대로 두고, 아래 CSS 변수(토큰)만 바꿔요.
+  화면은 어두운 화면 하나만 써요. <html class="dark">로 고정해요.
+  여기에 없는 색·크기는 화면에서 쓰지 않아요.
+*/
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 무드 카드에서 온 색 3개 */
+  --background: #0e0f11; /* 배경 */
+  --foreground: #f2f4f6; /* 글자 */
+  --primary: #06cbbb; /* 주색 청록 — 바탕으로만. 글자색으로 쓰지 않아요 */
+  --primary-foreground: #001114; /* 주색 위 글자 */
+
+  /* 배경·글자에서 만든 색 */
+  --card: #17191c; /* 카드, 목록 줄 바탕 (배경보다 한 단계 밝게) */
+  --card-foreground: #f2f4f6;
+  --popover: #17191c;
+  --popover-foreground: #f2f4f6;
+  --secondary: #22252a; /* 보조 바탕, 눌렀을 때 */
+  --secondary-foreground: #f2f4f6;
+  --muted: #22252a;
+  --muted-foreground: #9ba1a9; /* 흐린 글자 ("5일 전", 안내) */
+  --accent: #22252a; /* shadcn의 '마우스 올림' 바탕 — 주색 아님 */
+  --accent-foreground: #f2f4f6;
+  --border: #2e3238; /* 선 */
+  --input: #2e3238; /* 입력칸 테두리 */
+  --ring: #9ba1a9; /* 키보드 초점 테두리 — 주색을 아끼려고 회색 */
+
+  /* 정해진 곳에만 쓰는 색 */
+  --destructive: #ff6b6b; /* 주의할 점, 입력 오류 */
+  --caution-bg: #2a1517; /* 주의할 점 상자 바탕 */
+  --stale: #ffc940; /* 오래 안 한 운동 */
+  --stale-foreground: #1a1400;
+
+  /* 모양 */
+  --radius: 0.5rem; /* 8px */
+}
+
+@theme {
+  /* 글꼴 — SUIT Variable (layout.tsx에서 CDN으로 불러와요) */
+  --font-sans:
+    "SUIT Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+
+  /* 글씨 크기 / 줄간격 / 굵기 */
+  --text-title: 28px;
+  --text-title--line-height: 36px;
+  --text-title--font-weight: 800;
+  --text-heading: 20px;
+  --text-heading--line-height: 28px;
+  --text-heading--font-weight: 700;
+  --text-item: 18px;
+  --text-item--line-height: 26px;
+  --text-item--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 26px;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-caption--font-weight: 500;
+  --text-button: 18px;
+  --text-button--line-height: 24px;
+  --text-button--font-weight: 700;
 }
 
 @theme inline {
+  --font-heading: var(--font-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-caution-bg: var(--caution-bg);
+  --color-stale: var(--stale);
+  --color-stale-foreground: var(--stale-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    color-scheme: dark;
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground text-body;
+  }
 }

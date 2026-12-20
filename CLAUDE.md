@@ -26,6 +26,7 @@ Claude는 작업을 시작하기 전에 이 파일을 먼저 읽어요.
 - docs/02_interview.md 인터뷰
 - docs/03_domain-story.md 도메인 스토리
 - docs/04_prd.md PRD
+- docs/design.md 디자인 규칙 (shadcn/ui 토큰·컴포넌트·화면 패턴). 화면을 만들거나 고치기 전에 먼저 읽기. 견본은 /drafts/lab
 
 ## 내 서비스 (필요하면 나중에 채워요)
 

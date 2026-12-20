@@ -1,6 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
 import {
   ALL_PARTS,
@@ -20,8 +22,10 @@ export default function CardPage({
   searchParams,
 }: PageProps<"/cards/[id]">) {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-6 p-6">
-      <Suspense fallback={<p className="text-lg">불러오는 중…</p>}>
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
+      <Suspense
+        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
+      >
         {Promise.all([params, searchParams]).then(([{ id }, { from }]) => (
           <CardDetail id={id} from={typeof from === "string" ? from : ""} />
         ))}
@@ -49,7 +53,7 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
 
   if (error) {
     console.error("[readCard]", error.code, error.message);
-    return <p className="text-red-600">카드를 읽지 못했어요.</p>;
+    return <p className="text-body text-destructive">카드를 불러오지 못했어요</p>;
   }
   if (!card) notFound();
 
@@ -69,9 +73,29 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
 
   return (
     <article className="flex flex-col gap-6">
-      <Link href={`/parts/${backTo}`} className="underline">
+      <Button
+        render={<Link href={`/parts/${backTo}`} />}
+        nativeButton={false}
+        variant="ghost"
+        className="-mb-2 h-12 self-start px-2 text-button text-muted-foreground"
+      >
         ← 목록으로
-      </Link>
+      </Button>
+
+      {/* 순서: 이름 → 사진 → 주의할 점 → 설명 → 버튼 (docs/design.md 4-5) */}
+      <header className="flex flex-col gap-2">
+        <h1 className="text-title">{card.name}</h1>
+        <div className="flex items-center gap-2">
+          <p className="text-caption text-muted-foreground">
+            {partLabels.join(" · ")}
+          </p>
+          {todayLog && (
+            <Badge variant="done" className="h-7 px-3 text-caption">
+              ✓ 오늘
+            </Badge>
+          )}
+        </div>
+      </header>
 
       {/* 사진 (S7). 주소를 열 때마다 서버가 내 카드인지 확인해요. 없으면 안 보여요. */}
       {card.photo_path && (
@@ -80,20 +104,15 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
         <img
           src={`/cards/${card.id}/photo`}
           alt={`${card.name} 동작 사진`}
-          className="w-full rounded border border-gray-300"
+          className="aspect-[4/3] w-full rounded-lg bg-secondary object-cover"
         />
       )}
 
-      <header className="flex flex-col gap-2">
-        <h1 className="text-3xl font-bold">{card.name}</h1>
-        <p className="text-lg text-gray-600">{partLabels.join(" · ")}</p>
-      </header>
-
       {/* 비어 있는 칸은 보이지 않아요 (decisions 4) */}
       {card.caution && (
-        <section className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold text-red-600">주의할 점</h2>
-          <p className="whitespace-pre-wrap text-xl text-red-600">
+        <section className="flex flex-col gap-1 rounded-lg border-l-4 border-destructive bg-caution-bg p-4">
+          <h2 className="text-heading text-destructive">주의할 점</h2>
+          <p className="whitespace-pre-wrap text-body text-destructive">
             {card.caution}
           </p>
         </section>
@@ -101,8 +120,8 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
 
       {card.description && (
         <section className="flex flex-col gap-1">
-          <h2 className="text-lg font-semibold">동작 설명</h2>
-          <p className="whitespace-pre-wrap text-xl">{card.description}</p>
+          <h2 className="text-heading">동작 설명</h2>
+          <p className="whitespace-pre-wrap text-body">{card.description}</p>
         </section>
       )}
 

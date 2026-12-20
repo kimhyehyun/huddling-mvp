@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { Button } from "@/components/ui/button";
 import { toggleToday, type CheckState } from "./actions";
 
 const initialState: CheckState = { message: "" };
@@ -21,23 +22,35 @@ export function CheckButton({
 
   return (
     <form action={formAction} className="flex flex-col gap-2">
-      <button
-        type="submit"
-        disabled={pending} // 처리 중에는 막아서 두 번 눌림을 막아요
-        className={
-          doneToday
-            ? "rounded border-2 border-black bg-white px-4 py-5 text-xl font-semibold disabled:opacity-50"
-            : "rounded bg-black px-4 py-5 text-xl font-semibold text-white disabled:opacity-50"
-        }
-      >
-        {pending
-          ? "저장 중…"
-          : doneToday
-            ? "✓ 오늘 했어요 (누르면 취소)"
-            : "오늘 했어요"}
-      </button>
+      {doneToday ? (
+        // 체크한 뒤: 완료 표시(주색) + [취소] 글자 버튼. 누르면 하는 일은 같아요 (다시 누르면 취소)
+        <>
+          <p
+            aria-live="polite"
+            className="flex h-14 items-center justify-center rounded-lg bg-primary text-button text-primary-foreground"
+          >
+            ✓ 오늘 했어요
+          </p>
+          <Button
+            type="submit"
+            variant="ghost"
+            disabled={pending}
+            className="h-12 text-button text-muted-foreground"
+          >
+            {pending ? "취소 중…" : "취소"}
+          </Button>
+        </>
+      ) : (
+        <Button
+          type="submit"
+          disabled={pending} // 처리 중에는 막아서 두 번 눌림을 막아요
+          className="h-14 w-full text-button"
+        >
+          {pending ? "저장 중…" : "오늘 했어요"}
+        </Button>
+      )}
       {state.message && (
-        <p aria-live="polite" className="text-red-600">
+        <p aria-live="polite" className="text-caption text-destructive">
           {state.message}
         </p>
       )}

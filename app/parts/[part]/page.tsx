@@ -8,17 +8,26 @@ import {
   partFilterLabel,
   type PartFilter,
 } from "@/lib/body-parts";
-import { byLongestAgo, daysSince, lastDoneLabel } from "@/lib/last-done";
+import { byLongestAgo, daysSince } from "@/lib/last-done";
+import { Button } from "@/components/ui/button";
+import { DaysBadge } from "@/components/days-badge";
 
 // 부위별 운동 목록 (/parts/legs, /parts/all 등).
 // 주소 값(params)과 쿠키를 읽으므로 <Suspense> 안에서 처리해요 (cacheComponents 규칙).
 export default function PartPage({ params }: PageProps<"/parts/[part]">) {
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col gap-6 p-6">
-      <Link href="/" className="underline">
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-4 px-5 py-6">
+      <Button
+        render={<Link href="/" />}
+        nativeButton={false}
+        variant="ghost"
+        className="h-12 self-start px-2 text-button text-muted-foreground"
+      >
         ← 홈
-      </Link>
-      <Suspense fallback={<p className="text-lg">불러오는 중…</p>}>
+      </Button>
+      <Suspense
+        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
+      >
         {params.then(({ part }) => (
           <PartList part={part} />
         ))}
@@ -43,38 +52,37 @@ async function PartList({ part }: { part: string }) {
 
   return (
     <section className="flex flex-col gap-4">
-      <h1 className="text-2xl font-semibold">{partFilterLabel(part)}</h1>
+      <h1 className="text-title">{partFilterLabel(part)}</h1>
 
       {exercises === null && (
-        <p className="text-red-600">카드를 읽지 못했어요.</p>
+        <p className="text-body text-destructive">카드를 불러오지 못했어요</p>
       )}
 
       {exercises?.length === 0 && (
-        <div className="flex flex-col gap-4">
-          <p className="text-lg">이 부위에 적은 카드가 없어요</p>
-          <Link
-            href="/cards/new"
-            className="rounded bg-black px-4 py-3 text-center text-lg text-white"
+        <div className="flex flex-col gap-4 py-8 text-center">
+          <p className="text-heading">이 부위에 적은 카드가 없어요</p>
+          <Button
+            render={<Link href="/cards/new" />}
+            nativeButton={false}
+            className="h-14 w-full text-button"
           >
             카드 적기
-          </Link>
+          </Button>
         </div>
       )}
 
       {exercises && exercises.length > 0 && (
-        <ul className="flex flex-col divide-y divide-gray-300 border-y border-gray-300">
+        <ul className="flex flex-col divide-y divide-border border-y border-border">
           {exercises.map((exercise) => (
             // 누르면 카드 보기로 가요. from: [목록으로]가 이 목록으로 돌아오게
             <li key={exercise.id}>
               <Link
                 href={`/cards/${exercise.id}?from=${part}`}
-                className="flex items-center justify-between gap-3 py-4"
+                className="flex min-h-14 items-center justify-between gap-3 px-1 py-3 active:bg-secondary"
               >
-                <span className="text-xl">{exercise.name}</span>
+                <span className="text-item">{exercise.name}</span>
                 {/* 마지막으로 한 날 (S6, 지킬 것 1) */}
-                <span className="shrink-0 text-lg text-gray-600">
-                  {lastDoneLabel(exercise.days)}
-                </span>
+                <DaysBadge days={exercise.days} />
               </Link>
             </li>
           ))}

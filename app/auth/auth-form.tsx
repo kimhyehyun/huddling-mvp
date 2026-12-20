@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import type { AuthState } from "./actions";
 
 type Props = {
@@ -33,46 +35,47 @@ export function AuthForm({
 
   return (
     <form action={formAction} className="flex w-full flex-col gap-4">
-      <label className="flex flex-col gap-1 text-lg">
-        이메일
-        <input
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">이메일</span>
+        <Input
           name="email"
           type="email"
           required
           autoComplete="email"
           defaultValue={state.email}
           key={state.email}
-          className="rounded border border-gray-400 px-3 py-2"
+          aria-invalid={Boolean(state.message) || undefined}
+          className="h-12 text-body"
         />
       </label>
-      <label className="flex flex-col gap-1 text-lg">
-        비밀번호
-        <input
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">비밀번호</span>
+        <Input
           name="password"
           type="password"
           required
           autoComplete={passwordAutoComplete}
-          className="rounded border border-gray-400 px-3 py-2"
+          aria-invalid={Boolean(state.message) || undefined}
+          className="h-12 text-body"
         />
       </label>
 
       {state.message && (
-        <p aria-live="polite" className="text-red-600">
+        <p aria-live="polite" className="text-caption text-destructive">
           {state.message}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded bg-black px-4 py-3 text-lg text-white disabled:opacity-50"
-      >
+      <Button type="submit" disabled={pending} className="mt-2 h-14 w-full text-button">
         {pending ? pendingLabel : submitLabel}
-      </button>
+      </Button>
 
-      <p className="text-center">
+      <p className="text-center text-body text-muted-foreground">
         {switchText}{" "}
-        <Link href={switchHref} className="underline">
+        <Link
+          href={switchHref}
+          className="font-semibold text-foreground underline underline-offset-4"
+        >
           {switchLabel}
         </Link>
       </p>

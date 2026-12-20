@@ -5,6 +5,12 @@ import { useActionState, useState, type FormEvent } from "react";
 import { BODY_PARTS } from "@/lib/body-parts";
 import { PHOTO_ACCEPT, MAX_PHOTO_LABEL, photoProblem } from "@/lib/photos";
 import { createExercise, type CardFormState } from "../actions";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+// 여러 줄 입력칸. shadcn Input과 같은 모양으로 맞췄어요 (docs/design.md 3-4)
+const TEXTAREA =
+  "min-h-[120px] rounded-lg border border-input bg-input/30 px-3 py-2 text-body outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
 const initialState: CardFormState = {
   message: "",
@@ -39,26 +45,32 @@ export function CardForm() {
       onSubmit={checkPhoto}
       className="flex w-full flex-col gap-5"
     >
-      <label className="flex flex-col gap-1 text-lg">
-        운동 이름 (필수)
-        <input
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">운동 이름 (필수)</span>
+        <Input
           name="name"
           defaultValue={values.name}
-          className="rounded border border-gray-400 px-3 py-2"
+          className="h-12 text-body"
         />
       </label>
 
-      <fieldset className="flex flex-col gap-2 text-lg">
-        <legend className="mb-1">부위 (하나 이상)</legend>
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-1 text-caption text-muted-foreground">
+          부위 (하나 이상)
+        </legend>
+        {/* 고른 부위만 주색 바탕 (주색 쓰는 곳: 선택된 것) */}
         <div className="grid grid-cols-2 gap-2">
           {BODY_PARTS.map((part) => (
-            <label key={part.value} className="flex items-center gap-2">
+            <label
+              key={part.value}
+              className="flex h-14 cursor-pointer items-center justify-center rounded-lg bg-secondary text-item text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+            >
               <input
                 type="checkbox"
                 name="body_parts"
                 value={part.value}
                 defaultChecked={values.bodyParts.includes(part.value)}
-                className="h-5 w-5"
+                className="sr-only"
               />
               {part.label}
             </label>
@@ -66,56 +78,59 @@ export function CardForm() {
         </div>
       </fieldset>
 
-      <label className="flex flex-col gap-1 text-lg">
-        동작 설명
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">동작 설명</span>
         <textarea
           name="description"
           rows={4}
           defaultValue={values.description}
-          className="rounded border border-gray-400 px-3 py-2"
+          className={TEXTAREA}
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-lg">
-        주의할 점
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">주의할 점</span>
         <textarea
           name="caution"
           rows={3}
           defaultValue={values.caution}
-          className="rounded border border-gray-400 px-3 py-2"
+          className={TEXTAREA}
         />
       </label>
 
-      <label className="flex flex-col gap-1 text-lg">
-        사진 (1장, {MAX_PHOTO_LABEL} 이하, 비워도 됨)
+      <label className="flex flex-col gap-1">
+        <span className="text-caption text-muted-foreground">
+          사진 (1장, {MAX_PHOTO_LABEL} 이하, 비워도 됨)
+        </span>
         <input
           type="file"
           name="photo"
           accept={PHOTO_ACCEPT}
-          className="text-base"
+          className="text-body text-muted-foreground file:mr-3 file:h-12 file:rounded-lg file:border-0 file:bg-secondary file:px-4 file:text-button file:text-secondary-foreground"
         />
-        <span className="text-sm text-gray-600">
+        <span className="text-caption text-muted-foreground">
           저장하다 오류가 나면 사진은 다시 골라 주세요.
         </span>
       </label>
 
       {message && (
-        <p aria-live="polite" className="text-red-600">
+        <p aria-live="polite" className="text-caption text-destructive">
           {message}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={pending}
-        className="rounded bg-black px-4 py-3 text-lg text-white disabled:opacity-50"
-      >
+      <Button type="submit" disabled={pending} className="h-14 w-full text-button">
         {pending ? "저장 중…" : "저장"}
-      </button>
+      </Button>
 
-      <Link href="/" className="text-center underline">
+      <Button
+        render={<Link href="/" />}
+        nativeButton={false}
+        variant="ghost"
+        className="h-12 text-button text-muted-foreground"
+      >
         홈으로
-      </Link>
+      </Button>
     </form>
   );
 }
