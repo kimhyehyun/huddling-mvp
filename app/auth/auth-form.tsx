@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import type { AuthState } from "./actions";
@@ -32,6 +33,8 @@ export function AuthForm({
     message: "",
     email: "",
   });
+  // 비밀번호를 글자로 보여 줄지 (눈 버튼으로 껐다 켰다)
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <form action={formAction} className="flex w-full flex-col gap-4">
@@ -50,14 +53,30 @@ export function AuthForm({
       </label>
       <label className="flex flex-col gap-1">
         <span className="text-caption text-muted-foreground">비밀번호</span>
-        <Input
-          name="password"
-          type="password"
-          required
-          autoComplete={passwordAutoComplete}
-          aria-invalid={Boolean(state.message) || undefined}
-          className="h-12 text-body"
-        />
+        <div className="relative">
+          <Input
+            name="password"
+            type={showPassword ? "text" : "password"}
+            required
+            autoComplete={passwordAutoComplete}
+            aria-invalid={Boolean(state.message) || undefined}
+            className="h-12 pr-12 text-body"
+          />
+          {/* 누를 곳은 48px로 넉넉하게 (design.md 1번: 넉넉한 누르는 영역) */}
+          <button
+            type="button"
+            onClick={() => setShowPassword((shown) => !shown)}
+            aria-label={showPassword ? "비밀번호 숨기기" : "비밀번호 보기"}
+            aria-pressed={showPassword}
+            className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-lg text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50"
+          >
+            {showPassword ? (
+              <EyeOff aria-hidden="true" className="size-5" />
+            ) : (
+              <Eye aria-hidden="true" className="size-5" />
+            )}
+          </button>
+        </div>
       </label>
 
       {state.message && (
