@@ -2,7 +2,14 @@ import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
+// 공유 미리보기 이미지 같은 주소를 완전한 주소(https://...)로 만들 때 쓰는 기본 주소.
+// Vercel에 배포하면 Vercel이 넣어 주는 사이트 주소를, 내 컴퓨터에서는 localhost를 써요.
+const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "운동복습핏",
   description: "PT에서 배운 운동을 부위별 카드로 다시 꺼내 쓰기",
 };

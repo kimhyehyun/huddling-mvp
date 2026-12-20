@@ -48,6 +48,9 @@
     "SUIT Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 
   /* 글씨 크기 / 줄간격 / 굵기 */
+  --text-display: 40px; /* 랜딩 첫 화면 제목에만 */
+  --text-display--line-height: 48px;
+  --text-display--font-weight: 800;
   --text-title: 28px;
   --text-title--line-height: 36px;
   --text-title--font-weight: 800;
