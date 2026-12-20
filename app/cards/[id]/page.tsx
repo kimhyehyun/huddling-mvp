@@ -73,14 +73,25 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
 
   return (
     <article className="flex flex-col gap-6">
-      <Button
-        render={<Link href={`/parts/${backTo}`} />}
-        nativeButton={false}
-        variant="ghost"
-        className="-mb-2 h-12 self-start px-2 text-button text-muted-foreground"
-      >
-        ← 목록으로
-      </Button>
+      <div className="-mb-2 flex items-center justify-between">
+        <Button
+          render={<Link href={`/parts/${backTo}`} />}
+          nativeButton={false}
+          variant="ghost"
+          className="h-12 px-2 text-button text-muted-foreground"
+        >
+          ← 목록으로
+        </Button>
+        {/* 카드 고치기 (S8) */}
+        <Button
+          render={<Link href={`/cards/${card.id}/edit`} />}
+          nativeButton={false}
+          variant="ghost"
+          className="h-12 px-2 text-button text-muted-foreground"
+        >
+          고치기
+        </Button>
+      </div>
 
       {/* 순서: 이름 → 사진 → 주의할 점 → 설명 → 버튼 (docs/design.md 4-5) */}
       <header className="flex flex-col gap-2">

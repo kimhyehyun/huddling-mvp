@@ -4,7 +4,11 @@ import Link from "next/link";
 import { useActionState, useState, type FormEvent } from "react";
 import { BODY_PARTS } from "@/lib/body-parts";
 import { PHOTO_ACCEPT, MAX_PHOTO_LABEL, photoProblem } from "@/lib/photos";
-import { createExercise, type CardFormState } from "../actions";
+import {
+  createExercise,
+  updateExercise,
+  type CardFormState,
+} from "../actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -12,16 +16,35 @@ import { Input } from "@/components/ui/input";
 const TEXTAREA =
   "min-h-[120px] rounded-lg border border-input bg-input/30 px-3 py-2 text-body outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
-const initialState: CardFormState = {
-  message: "",
-  values: { name: "", bodyParts: [], description: "", caution: "" },
+const EMPTY: CardFormState["values"] = {
+  name: "",
+  bodyParts: [],
+  description: "",
+  caution: "",
 };
 
-// 카드 적기 폼. 오류가 나면 문구를 보이고, 적은 내용은 그대로 남겨요.
-export function CardForm() {
+type Props = {
+  // 있으면 고치기(S8), 없으면 새 카드 적기(S2)
+  exerciseId?: string;
+  // 고치기: 지금 카드 값을 미리 채워요
+  initialValues?: CardFormState["values"];
+  // 고치기: 이미 사진이 있는지 (안내 문구만 바뀌어요)
+  hasPhoto?: boolean;
+  // 아래 글자 버튼이 돌아갈 곳
+  cancelHref?: string;
+};
+
+// 카드 적기·고치기 폼. 오류가 나면 문구를 보이고, 적은 내용은 그대로 남겨요.
+export function CardForm({
+  exerciseId,
+  initialValues = EMPTY,
+  hasPhoto = false,
+  cancelHref = "/",
+}: Props) {
+  const isEdit = Boolean(exerciseId);
   const [state, formAction, pending] = useActionState(
-    createExercise,
-    initialState,
+    exerciseId ? updateExercise.bind(null, exerciseId) : createExercise,
+    { message: "", values: initialValues },
   );
   const { values } = state;
   // 보내기 전에 브라우저에서 찾은 사진 문제 (큰 사진은 서버로 보내지도 않아요)
@@ -100,7 +123,9 @@ export function CardForm() {
 
       <label className="flex flex-col gap-1">
         <span className="text-caption text-muted-foreground">
-          사진 (1장, {MAX_PHOTO_LABEL} 이하, 비워도 됨)
+          {hasPhoto
+            ? `사진 바꾸기 (${MAX_PHOTO_LABEL} 이하, 비워 두면 지금 사진 그대로)`
+            : `사진 (1장, ${MAX_PHOTO_LABEL} 이하, 비워도 됨)`}
         </span>
         <input
           type="file"
@@ -124,12 +149,12 @@ export function CardForm() {
       </Button>
 
       <Button
-        render={<Link href="/" />}
+        render={<Link href={cancelHref} />}
         nativeButton={false}
         variant="ghost"
         className="h-12 text-button text-muted-foreground"
       >
-        홈으로
+        {isEdit ? "취소" : "홈으로"}
       </Button>
     </form>
   );

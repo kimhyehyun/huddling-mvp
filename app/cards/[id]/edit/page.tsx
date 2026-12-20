@@ -1,0 +1,63 @@
+import { Suspense } from "react";
+import { notFound, redirect } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import { CardForm } from "../../new/card-form";
+
+// 카드 번호(uuid) 모양인지 확인. 모양이 다르면 DB에 묻지 않고 "찾을 수 없어요".
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// 카드 고치기 (/cards/[id]/edit) — S8.
+// 다음 회차에 같은 운동을 다시 배우면 설명 끝에 날짜와 함께 덧붙여요 (decisions 7).
+// 주소 값과 쿠키를 읽으므로 <Suspense> 안에서 처리해요 (cacheComponents 규칙).
+export default function EditCardPage({ params }: PageProps<"/cards/[id]/edit">) {
+  return (
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
+      <h1 className="text-title">카드 고치기</h1>
+      <Suspense
+        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
+      >
+        {params.then(({ id }) => (
+          <EditForm id={id} />
+        ))}
+      </Suspense>
+    </main>
+  );
+}
+
+async function EditForm({ id }: { id: string }) {
+  if (!UUID.test(id)) notFound();
+
+  // 로그인 확인 (proxy가 먼저 막지만 한 번 더)
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+
+  // 내 카드 1장. 남의 카드는 RLS 때문에 결과가 없어요 → "카드를 찾을 수 없어요"
+  const { data: card, error } = await supabase
+    .from("exercises")
+    .select("id, name, body_parts, description, caution, photo_path")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("[editCard]", error.code, error.message);
+    return <p className="text-body text-destructive">카드를 불러오지 못했어요</p>;
+  }
+  if (!card) notFound();
+
+  return (
+    <CardForm
+      exerciseId={card.id}
+      initialValues={{
+        name: card.name,
+        bodyParts: card.body_parts,
+        description: card.description ?? "",
+        caution: card.caution ?? "",
+      }}
+      hasPhoto={Boolean(card.photo_path)}
+      cancelHref={`/cards/${card.id}`}
+    />
+  );
+}
