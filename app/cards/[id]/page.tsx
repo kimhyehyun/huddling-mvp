@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { createClient } from "@/lib/supabase/server";
@@ -38,6 +39,8 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
   if (!UUID.test(id)) notFound();
 
   // 로그인 확인 (proxy가 먼저 막지만 한 번 더)
+  // 요청이 올 때마다 그린다고 먼저 알려요 (로그인 확인 도구가 현재 시각을 읽어서, 없으면 Date.now() 오류)
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },

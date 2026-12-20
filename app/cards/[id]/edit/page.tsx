@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { CardForm } from "../../new/card-form";
 
@@ -28,6 +29,8 @@ async function EditForm({ id }: { id: string }) {
   if (!UUID.test(id)) notFound();
 
   // 로그인 확인 (proxy가 먼저 막지만 한 번 더)
+  // 요청이 올 때마다 그린다고 먼저 알려요 (로그인 확인 도구가 현재 시각을 읽어서, 없으면 Date.now() 오류)
+  await connection();
   const supabase = await createClient();
   const {
     data: { user },
