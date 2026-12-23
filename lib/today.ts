@@ -12,3 +12,14 @@ export function todayInSeoul(): string {
     day: "2-digit",
   }).format(new Date());
 }
+
+// 홈 맨 위에 보일 오늘 날짜: "12월 23일(수)" (한국 시간 기준)
+export function todayLabel(): string {
+  const now = new Date();
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat("ko-KR", {
+      timeZone: "Asia/Seoul",
+      ...options,
+    }).format(now);
+  return `${part({ month: "long", day: "numeric" })}(${part({ weekday: "short" })})`;
+}
