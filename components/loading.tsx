@@ -6,7 +6,7 @@ export function Loading({ label }: { label: string }) {
   return (
     <div
       role="status"
-      className="flex flex-1 flex-col items-center justify-center gap-2 py-8"
+      className="flex flex-1 flex-col items-center justify-center py-8"
     >
       <Image
         src="/loading-dumbbell.svg"
@@ -16,7 +16,8 @@ export function Loading({ label }: { label: string }) {
         loading="eager"
         unoptimized
       />
-      <p className="text-body text-muted-foreground">{label}</p>
+      {/* 그림 파일 아래쪽 빈 여백(약 16px)만큼 문구를 위로 당겨요 */}
+      <p className="-mt-3 text-body text-muted-foreground">{label}</p>
     </div>
   );
 }
