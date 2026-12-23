@@ -24,6 +24,14 @@ export function lastDoneLabel(days: number | null): string {
   return `${days}일 전`;
 }
 
+// 오래 안 했다고 보는 기준 (가정: docs/design.md 3-3)
+const STALE_DAYS = 14;
+
+// 아직 안 했거나 14일 이상 안 한 운동인지. 목록의 노랑 배지와 홈의 "쉬는 중" 개수가 같이 써요.
+export function isStale(days: number | null): boolean {
+  return days === null || days >= STALE_DAYS;
+}
+
 // 순서: 아직 안 함 → 오래된 순 → 오늘. 같으면 이름 순 (decisions 14).
 // 추천·자동 선택은 하지 않고 순서만 바꿔요.
 export function byLongestAgo(

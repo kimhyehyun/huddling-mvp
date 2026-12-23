@@ -7,23 +7,20 @@ import { Loading } from "@/components/loading";
 import { Weather } from "@/components/weather";
 import { createClient } from "@/lib/supabase/server";
 import { ALL_PARTS, BODY_PARTS } from "@/lib/body-parts";
-import { daysSince, lastDoneLabel } from "@/lib/last-done";
+import { daysSince, isStale } from "@/lib/last-done";
 import { todayLabel } from "@/lib/today";
 import { signOut } from "./auth/actions";
 
 type CardRow = { body_parts: string[]; workout_logs: { done_on: string }[] };
 
-// 부위 버튼 아래 한 줄: "3장 · 12일 전" (카드 수 · 그 부위 운동을 마지막으로 한 날).
+// 부위 버튼 아래 한 줄: "20장 · 17개 쉬는 중" (카드 수 · 오래 안 한 운동 수).
 // 정보만 보여 줘요. 추천·자동 선택은 하지 않아요 (PRD "안 만들 것").
 function partSummary(cards: CardRow[]): string {
   if (cards.length === 0) return "카드 없음";
-  // "YYYY-MM-DD"는 글자 순서가 날짜 순서와 같아서, 정렬했을 때 맨 뒤가 가장 늦은 날이에요
-  const lastDoneOn =
-    cards
-      .flatMap((card) => card.workout_logs.map((log) => log.done_on))
-      .sort()
-      .at(-1) ?? null;
-  return `${cards.length}장 · ${lastDoneLabel(daysSince(lastDoneOn))}`;
+  const resting = cards.filter((card) =>
+    isStale(daysSince(card.workout_logs[0]?.done_on ?? null)),
+  ).length;
+  return `${cards.length}장 · ${resting > 0 ? `${resting}개 쉬는 중` : "다 했어요"}`;
 }
 
 // 홈의 부위 버튼. summary가 없으면(읽기 실패, 카드 0장) 이름만 보여요.
