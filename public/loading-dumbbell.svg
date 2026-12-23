@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" role="img" aria-label="덤벨 컬을 반복하는 캐릭터">
+<ellipse cx="160" cy="282" rx="62" ry="6" fill="#462F68" opacity=".12"/>
+<g fill="none" stroke="#F6BE9B" stroke-width="17" stroke-linecap="round"><path d="M143 216 139 258M177 216 181 258"/></g>
+<g fill="#384159"><rect x="118" y="256" width="30" height="16" rx="7"/><rect x="173" y="256" width="30" height="16" rx="7"/></g>
+<rect x="128" y="187" width="64" height="36" rx="15" fill="#413A5A"/>
+<g fill="none" stroke="#F6BE9B" stroke-width="20" stroke-linecap="round"><path d="M130 143 104 176M190 143 216 176"/></g>
+<ellipse cx="160" cy="97" rx="36" ry="49" fill="#262238"/>
+<ellipse cx="203" cy="119" rx="19" ry="35" fill="#262238"/>
+<ellipse cx="199" cy="99" rx="6" ry="8" fill="#EDE5F8"/>
+<rect x="124" y="133" width="72" height="69" rx="19" fill="#6A32BE"/>
+<rect x="147" y="115" width="26" height="25" rx="8" fill="#F6BE9B"/>
+<rect x="143" y="157" width="34" height="6" rx="3" fill="#A887DF"/>
+<circle cx="160" cy="178" r="6" fill="white"/><circle cx="160" cy="178" r="3" fill="#44207A"/>
+<circle cx="160" cy="87" r="33" fill="#F6BE9B"/>
+<path d="M127 84a35 35 0 0 1 68 0c-18-8-27-8-37-17-7 10-17 15-31 17Z" fill="#262238"/>
+<rect x="125" y="78" width="10" height="48" rx="5" fill="#262238"/><rect x="185" y="78" width="10" height="48" rx="5" fill="#262238"/>
+<g fill="#262238"><circle cx="144" cy="91" r="2.5"/><circle cx="176" cy="91" r="2.5"/></g>
+<path d="M151 99q9 10 18 0" fill="none" stroke="#262238" stroke-width="2" stroke-linecap="round"/>
+<g fill="#EA9C9B" opacity=".7"><ellipse cx="140" cy="100" rx="4" ry="3"/><ellipse cx="180" cy="100" rx="4" ry="3"/></g>
+<g transform="translate(104 176)"><g><animateTransform attributeName="transform" type="rotate" values="0;150;0" keyTimes="0;.5;1" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+<path d="M0 0 -10 45" fill="none" stroke="#F6BE9B" stroke-width="17" stroke-linecap="round"/>
+<g transform="translate(-10 45)"><g><animateTransform attributeName="transform" type="rotate" values="0;-150;0" keyTimes="0;.5;1" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/><path d="M-29 0H29" stroke="#263044" stroke-width="10" stroke-linecap="round"/><rect x="-35" y="-15" width="10" height="30" rx="4" fill="#263044"/><rect x="-26" y="-12" width="8" height="24" rx="3" fill="#48516B"/><rect x="18" y="-12" width="8" height="24" rx="3" fill="#48516B"/><rect x="25" y="-15" width="10" height="30" rx="4" fill="#263044"/><circle r="8" fill="#F6BE9B"/></g></g></g></g>
+<g transform="translate(216 176)"><g><animateTransform attributeName="transform" type="rotate" values="0;-150;0" keyTimes="0;.5;1" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+<path d="M0 0 10 45" fill="none" stroke="#F6BE9B" stroke-width="17" stroke-linecap="round"/>
+<g transform="translate(10 45)"><g><animateTransform attributeName="transform" type="rotate" values="0;150;0" keyTimes="0;.5;1" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/><path d="M-29 0H29" stroke="#263044" stroke-width="10" stroke-linecap="round"/><rect x="-35" y="-15" width="10" height="30" rx="4" fill="#263044"/><rect x="-26" y="-12" width="8" height="24" rx="3" fill="#48516B"/><rect x="18" y="-12" width="8" height="24" rx="3" fill="#48516B"/><rect x="25" y="-15" width="10" height="30" rx="4" fill="#263044"/><circle r="8" fill="#F6BE9B"/></g></g></g></g>
+</svg>

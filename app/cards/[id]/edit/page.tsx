@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Loading } from "@/components/loading";
 import { createClient } from "@/lib/supabase/server";
 import { CardForm } from "../../new/card-form";
 
@@ -14,9 +15,7 @@ export default function EditCardPage({ params }: PageProps<"/cards/[id]/edit">) 
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
       <h1 className="text-title">카드 고치기</h1>
-      <Suspense
-        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
-      >
+      <Suspense fallback={<Loading label="불러오는 중…" />}>
         {params.then(({ id }) => (
           <EditForm id={id} />
         ))}

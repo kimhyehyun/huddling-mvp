@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Loading } from "@/components/loading";
 import { createClient } from "@/lib/supabase/server";
 import {
   ALL_PARTS,
@@ -24,9 +25,7 @@ export default function CardPage({
 }: PageProps<"/cards/[id]">) {
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
-      <Suspense
-        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
-      >
+      <Suspense fallback={<Loading label="불러오는 중…" />}>
         {Promise.all([params, searchParams]).then(([{ id }, { from }]) => (
           <CardDetail id={id} from={typeof from === "string" ? from : ""} />
         ))}

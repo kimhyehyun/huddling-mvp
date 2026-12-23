@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import { Button } from "@/components/ui/button";
+import { Loading } from "@/components/loading";
 import { createClient } from "@/lib/supabase/server";
 import { ALL_PARTS, BODY_PARTS } from "@/lib/body-parts";
 import { signOut } from "./auth/actions";
@@ -88,9 +89,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
       <h1 className="text-title">운동복습핏</h1>
-      <Suspense
-        fallback={<p className="text-body text-muted-foreground">확인 중…</p>}
-      >
+      <Suspense fallback={<Loading label="확인 중…" />}>
         <HomeContent />
       </Suspense>
     </main>

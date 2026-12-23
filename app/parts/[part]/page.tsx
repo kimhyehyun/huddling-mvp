@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Loading } from "@/components/loading";
 import { createClient } from "@/lib/supabase/server";
 import {
   ALL_PARTS,
@@ -26,9 +27,7 @@ export default function PartPage({ params }: PageProps<"/parts/[part]">) {
       >
         ← 홈
       </Button>
-      <Suspense
-        fallback={<p className="text-body text-muted-foreground">불러오는 중…</p>}
-      >
+      <Suspense fallback={<Loading label="불러오는 중…" />}>
         {params.then(({ part }) => (
           <PartList part={part} />
         ))}
