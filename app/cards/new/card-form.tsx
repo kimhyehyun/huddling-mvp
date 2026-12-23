@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useActionState, useState, type FormEvent } from "react";
 import { BODY_PARTS } from "@/lib/body-parts";
 import { PHOTO_ACCEPT, MAX_PHOTO_LABEL, photoProblem } from "@/lib/photos";
@@ -31,8 +30,6 @@ type Props = {
   initialValues?: CardFormState["values"];
   // 고치기: 이미 사진이 있는지 (안내 문구만 바뀌어요)
   hasPhoto?: boolean;
-  // 아래 글자 버튼이 돌아갈 곳
-  cancelHref?: string;
 };
 
 // 카드 적기·고치기 폼. 오류가 나면 문구를 보이고, 적은 내용은 그대로 남겨요.
@@ -40,9 +37,7 @@ export function CardForm({
   exerciseId,
   initialValues = EMPTY,
   hasPhoto = false,
-  cancelHref = "/",
 }: Props) {
-  const isEdit = Boolean(exerciseId);
   const [state, formAction, pending] = useActionState(
     exerciseId ? updateExercise.bind(null, exerciseId) : createExercise,
     { message: "", values: initialValues },
@@ -164,15 +159,6 @@ export function CardForm({
 
       <Button type="submit" disabled={pending} className="h-14 w-full text-button">
         {pending ? "저장 중…" : "저장"}
-      </Button>
-
-      <Button
-        render={<Link href={cancelHref} />}
-        nativeButton={false}
-        variant="ghost"
-        className="h-12 text-button text-muted-foreground"
-      >
-        {isEdit ? "취소" : "홈으로"}
       </Button>
     </form>
   );

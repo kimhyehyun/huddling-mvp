@@ -1,6 +1,8 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { connection } from "next/server";
+import { Button } from "@/components/ui/button";
 import { Loading } from "@/components/loading";
 import { createClient } from "@/lib/supabase/server";
 import { CardForm } from "../../new/card-form";
@@ -13,7 +15,20 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 // 주소 값과 쿠키를 읽으므로 <Suspense> 안에서 처리해요 (cacheComponents 규칙).
 export default function EditCardPage({ params }: PageProps<"/cards/[id]/edit">) {
   return (
-    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
+    <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-4 px-5 py-6">
+      {/* 뒤로 가기 → 제목 순서 (docs/design.md 4-1). 읽는 동안에는 자리만 비워 둬요 */}
+      <Suspense fallback={<div className="h-12" />}>
+        {params.then(({ id }) => (
+          <Button
+            render={<Link href={`/cards/${id}`} />}
+            nativeButton={false}
+            variant="ghost"
+            className="h-12 self-start px-2 text-button text-muted-foreground"
+          >
+            ← 취소
+          </Button>
+        ))}
+      </Suspense>
       <h1 className="text-title">카드 고치기</h1>
       <Suspense fallback={<Loading label="불러오는 중…" />}>
         {params.then(({ id }) => (
@@ -59,7 +74,6 @@ async function EditForm({ id }: { id: string }) {
         caution: card.caution ?? "",
       }}
       hasPhoto={Boolean(card.photo_path)}
-      cancelHref={`/cards/${card.id}`}
     />
   );
 }
