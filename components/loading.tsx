@@ -4,9 +4,10 @@ import Image from "next/image";
 // 움직임은 SVG 파일 안에 들어 있어요. 뜻은 문구가 전하므로 그림의 alt는 비워 둬요.
 export function Loading({ label }: { label: string }) {
   return (
+    // 카드 상자: 곧 내용이 나올 자리에 둬요. 어두운 배경에서 그림이 묻히지 않게 한 단계 밝은 바탕 + 테두리
     <div
       role="status"
-      className="flex flex-1 flex-col items-center justify-center py-8"
+      className="flex w-full flex-col items-center rounded-lg border border-border bg-card px-4 pt-6 pb-8"
     >
       <Image
         src="/loading-dumbbell.svg"
