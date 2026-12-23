@@ -82,6 +82,6 @@ function redirectKeepingCookies(
 export const config = {
   // 이미지·글꼴 같은 파일 요청에는 실행하지 않아요.
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
+    "/((?!_next/static|_next/image|_vercel/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)",
   ],
 };
