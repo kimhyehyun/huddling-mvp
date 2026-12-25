@@ -21,7 +21,7 @@ export default function CalendarPage({ searchParams }: PageProps<"/calendar">) {
       >
         ← 홈
       </Button>
-      <Suspense fallback={<Loading label="불러오는 중…" />}>
+      <Suspense fallback={<Loading label="불러오는 중" />}>
         {searchParams.then(({ month }) => (
           <Month requested={month} />
         ))}

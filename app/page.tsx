@@ -179,7 +179,7 @@ export default function Home() {
         </Suspense>
         <h1 className="text-title">운동복습핏</h1>
       </header>
-      <Suspense fallback={<Loading label="확인 중…" />}>
+      <Suspense fallback={<Loading label="확인 중" />}>
         <HomeContent />
       </Suspense>
     </main>

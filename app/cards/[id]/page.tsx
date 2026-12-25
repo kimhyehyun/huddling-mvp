@@ -25,7 +25,7 @@ export default function CardPage({
 }: PageProps<"/cards/[id]">) {
   return (
     <main className="mx-auto flex w-full max-w-[480px] flex-1 flex-col gap-6 px-5 py-6">
-      <Suspense fallback={<Loading label="불러오는 중…" />}>
+      <Suspense fallback={<Loading label="불러오는 중" />}>
         {Promise.all([params, searchParams]).then(([{ id }, { from }]) => (
           <CardDetail id={id} from={typeof from === "string" ? from : ""} />
         ))}

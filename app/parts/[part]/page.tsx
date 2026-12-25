@@ -27,7 +27,7 @@ export default function PartPage({ params }: PageProps<"/parts/[part]">) {
       >
         ← 홈
       </Button>
-      <Suspense fallback={<Loading label="불러오는 중…" />}>
+      <Suspense fallback={<Loading label="불러오는 중" />}>
         {params.then(({ part }) => (
           <PartList part={part} />
         ))}
