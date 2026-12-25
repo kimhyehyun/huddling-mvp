@@ -16,6 +16,8 @@ type Props = {
   switchLabel: string;
   // 가입 화면은 "new-password", 로그인 화면은 "current-password"
   passwordAutoComplete: "new-password" | "current-password";
+  // 비밀번호 칸 아래 조건 안내 (가입 화면만)
+  passwordHint?: string;
 };
 
 // 가입·로그인 화면이 함께 쓰는 폼.
@@ -28,6 +30,7 @@ export function AuthForm({
   switchHref,
   switchLabel,
   passwordAutoComplete,
+  passwordHint,
 }: Props) {
   const [state, formAction, pending] = useActionState(action, {
     message: "",
@@ -77,6 +80,11 @@ export function AuthForm({
             )}
           </button>
         </div>
+        {passwordHint && (
+          <span className="text-caption text-muted-foreground">
+            {passwordHint}
+          </span>
+        )}
       </label>
 
       {state.message && (
