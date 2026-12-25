@@ -66,6 +66,7 @@
 | `--foreground` | `text-foreground` | `#F2F4F6` | 기본 글자 | 무드 카드 |
 | `--primary` | `bg-primary` | `#06CBBB` | **주색. 세 곳에만** (3-1) | 무드 카드 |
 | `--primary-foreground` | `text-primary-foreground` | `#001114` | 주색 바탕 위 글자 | 요청 |
+| `--today` | `border-today` `bg-today` | `#9D7CFF` | **달력의 "오늘"에만** (3-9) | 2026-12-25 요청 |
 | `--card` / `--popover` | `bg-card` | `#17191C` | 카드, 목록 줄, 토스트 바탕 | 배경에서 한 단계 밝게 |
 | `--secondary` / `--muted` / `--accent` | `bg-secondary` 등 | `#22252A` | 고르기 버튼 기본, 눌렀을 때, 마우스 올림 | 배경에서 두 단계 밝게 |
 | `--muted-foreground` | `text-muted-foreground` | `#9BA1A9` | 흐린 글자 ("5일 전", 안내, 라벨) | 글자를 어둡게 |
@@ -159,6 +160,11 @@
 - 모양: `bg-card` 바탕 상자(테두리 없음). 제목 아래부터 화면 끝까지 가로·세로 꽉 채우고, 그림과 문구는 상자 가운데
 - 쓰는 곳: 홈 "확인 중…" · 부위별 목록·운동 카드·카드 고치기 "불러오는 중…"
 - 일러스트와 그림 속 색(살구색·남색 등)은 **여기에서만** 써요. 다른 화면·버튼에는 가져가지 않아요
+
+### 3-9. 운동 달력 (2026-12-25)
+- 닫힌 상태: 홈 맨 위 **이번 주 7일 줄**(`components/week-strip.tsx`, `bg-card`). 누르면 `/calendar`
+- 열린 상태: **월 달력**(`app/calendar/`). [← 홈] · 이전/다음 달 · 범례
+- 날짜 칸(`components/day-mark.tsx`): 운동한 날 = 주색 바탕(3-1의 "완료 표시"), 오늘 = `today` 보라(안 했으면 테두리만, 운동했으면 `bg-today`로 채우고 숫자는 `text-foreground` 흰색. 오늘 숫자는 `font-bold`)
 
 ---
 

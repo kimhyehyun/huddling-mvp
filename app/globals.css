@@ -16,6 +16,7 @@
   --foreground: #f2f4f6; /* 글자 */
   --primary: #06cbbb; /* 주색 청록 — 바탕으로만. 글자색으로 쓰지 않아요 */
   --primary-foreground: #001114; /* 주색 위 글자 */
+  --today: #9d7cff; /* 달력의 "오늘"에만 */
 
   /* 배경·글자에서 만든 색 */
   --card: #17191c; /* 카드, 목록 줄 바탕 (배경보다 한 단계 밝게) */
@@ -80,6 +81,7 @@
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-today: var(--today);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-muted: var(--muted);

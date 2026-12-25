@@ -5,10 +5,12 @@ import { connection } from "next/server";
 import { Button } from "@/components/ui/button";
 import { Loading } from "@/components/loading";
 import { Weather } from "@/components/weather";
+import { WeekStrip } from "@/components/week-strip";
+import { weekOf } from "@/lib/calendar";
 import { createClient } from "@/lib/supabase/server";
 import { ALL_PARTS, BODY_PARTS } from "@/lib/body-parts";
 import { daysSince, isStale } from "@/lib/last-done";
-import { todayLabel } from "@/lib/today";
+import { todayInSeoul, todayLabel } from "@/lib/today";
 import { signOut } from "./auth/actions";
 
 type CardRow = { body_parts: string[]; workout_logs: { done_on: string }[] };
@@ -67,12 +69,30 @@ async function HomeContent() {
     .limit(1, { referencedTable: "workout_logs" });
   if (error) console.error("[readHome]", error.code, error.message);
 
+  // 이번 주에 체크한 날 (달력 줄)
+  const today = todayInSeoul();
+  const week = weekOf(today);
+  const { data: logs, error: logsError } = await supabase
+    .from("workout_logs")
+    .select("done_on")
+    .gte("done_on", week[0])
+    .lte("done_on", week[6]);
+  if (logsError) console.error("[readWeek]", logsError.code, logsError.message);
+
   const cards: CardRow[] = data ?? [];
   const summaryOf = (list: CardRow[]) =>
     cards.length > 0 ? partSummary(list) : undefined;
 
   return (
     <div className="flex w-full flex-col gap-6">
+      {/* 읽지 못하면 "안 한 것"처럼 보이지 않게 줄을 숨겨요 */}
+      {logs && (
+        <WeekStrip
+          today={today}
+          done={new Set(logs.map((log) => log.done_on as string))}
+        />
+      )}
+
       {error && (
         <p className="text-body text-destructive">카드를 불러오지 못했어요</p>
       )}
