@@ -1,3 +1,4 @@
+import { AppTitle } from "@/components/app-title";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -177,7 +178,9 @@ export default function Home() {
         <Suspense fallback={<div className="h-5" />}>
           <TodayLine />
         </Suspense>
-        <h1 className="text-title">운동복습핏</h1>
+        <h1 className="text-title">
+          <AppTitle />
+        </h1>
       </header>
       <Suspense fallback={<Loading label="확인 중" />}>
         <HomeContent />

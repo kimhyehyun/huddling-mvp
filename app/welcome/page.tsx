@@ -1,3 +1,4 @@
+import { AppTitle } from "@/components/app-title";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
@@ -135,7 +136,9 @@ export default function WelcomePage() {
           <p className="text-item text-muted-foreground">
             PT 받고 혼자 헬스장 가서 무슨 운동을 할지 모르는 사람을 위한
           </p>
-          <h1 className="text-display">{TITLE}</h1>
+          <h1 className="text-display">
+            <AppTitle />
+          </h1>
           <p className="max-w-xl text-heading font-normal">{DESCRIPTION}</p>
           <StartButtons />
         </div>
