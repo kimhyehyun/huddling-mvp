@@ -2,15 +2,15 @@
 <ellipse cx="160" cy="282" rx="62" ry="6" fill="#462F68" opacity=".12"/>
 <g fill="none" stroke="#F6BE9B" stroke-width="17" stroke-linecap="round"><path d="M143 216 139 258M177 216 181 258"/></g>
 <g fill="#384159"><rect x="118" y="256" width="30" height="16" rx="7"/><rect x="173" y="256" width="30" height="16" rx="7"/></g>
-<rect x="128" y="187" width="64" height="36" rx="15" fill="#413A5A"/>
+<rect x="128" y="187" width="64" height="36" rx="15" fill="#384159"/>
 <g fill="none" stroke="#F6BE9B" stroke-width="20" stroke-linecap="round"><path d="M130 143 104 176M190 143 216 176"/></g>
 <ellipse cx="160" cy="97" rx="36" ry="49" fill="#262238"/>
 <ellipse cx="203" cy="119" rx="19" ry="35" fill="#262238"/>
 <ellipse cx="199" cy="99" rx="6" ry="8" fill="#EDE5F8"/>
-<rect x="124" y="133" width="72" height="69" rx="19" fill="#6A32BE"/>
+<rect x="124" y="133" width="72" height="69" rx="19" fill="#06CBBB"/>
 <rect x="147" y="115" width="26" height="25" rx="8" fill="#F6BE9B"/>
-<rect x="143" y="157" width="34" height="6" rx="3" fill="#A887DF"/>
-<circle cx="160" cy="178" r="6" fill="white"/><circle cx="160" cy="178" r="3" fill="#44207A"/>
+<rect x="143" y="157" width="34" height="6" rx="3" fill="#9BEAE4"/>
+<circle cx="160" cy="178" r="6" fill="white"/><circle cx="160" cy="178" r="3" fill="#001114"/>
 <circle cx="160" cy="87" r="33" fill="#F6BE9B"/>
 <path d="M127 84a35 35 0 0 1 68 0c-18-8-27-8-37-17-7 10-17 15-31 17Z" fill="#262238"/>
 <rect x="125" y="78" width="10" height="48" rx="5" fill="#262238"/><rect x="185" y="78" width="10" height="48" rx="5" fill="#262238"/>
