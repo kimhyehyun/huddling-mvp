@@ -91,7 +91,7 @@ async function CardDetail({ id, from }: { id: string; from: string }) {
           variant="ghost"
           className="h-12 px-2 text-button text-muted-foreground"
         >
-          고치기
+          수정하기
         </Button>
       </div>
 

@@ -21,7 +21,11 @@ export function CheckButton({
   );
 
   return (
-    <form action={formAction} className="flex flex-col gap-2">
+    // 설명을 끝까지 내리지 않아도 누를 수 있게 화면 아래에 붙어 있어요 (docs/design.md 4-5)
+    <form
+      action={formAction}
+      className="sticky bottom-0 -mx-5 -mb-6 flex flex-col gap-2 border-t border-border bg-background px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]"
+    >
       {doneToday ? (
         // 체크한 뒤: 완료 표시(주색) + [취소] 글자 버튼. 누르면 하는 일은 같아요 (다시 누르면 취소)
         <>

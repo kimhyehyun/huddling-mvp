@@ -29,7 +29,7 @@ export default function EditCardPage({ params }: PageProps<"/cards/[id]/edit">) 
           </Button>
         ))}
       </Suspense>
-      <h1 className="text-title">카드 고치기</h1>
+      <h1 className="text-title">수정하기</h1>
       <Suspense fallback={<Loading label="불러오는 중" />}>
         {params.then(({ id }) => (
           <EditForm id={id} />
