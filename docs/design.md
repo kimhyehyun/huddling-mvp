@@ -156,10 +156,10 @@
 - 쓰는 곳: 저장·체크 결과 알림. 예: `toast.success("✓ 오늘 했어요")`, `toast.error("저장하지 못했어요. 다시 눌러 주세요")`
 
 ### 3-8. Loading (일러스트 예외, 2026-12-23)
-- `components/loading.tsx`: 덤벨 드는 캐릭터(`public/loading-dumbbell.svg`, 160px) + 아래 문구 `text-body text-muted-foreground`
+- `components/loading.tsx`: 덤벨 드는 사막여우(`public/loading-dumbbell.svg`, 160px, 2026-12-25 새로 그림) + 아래 문구 `text-body text-muted-foreground`
 - 모양: `bg-card` 바탕 상자(테두리 없음). 제목 아래부터 화면 끝까지 가로·세로 꽉 채우고, 그림과 문구는 상자 가운데
 - 쓰는 곳: 홈 "확인 중…" · 부위별 목록·운동 카드·카드 고치기 "불러오는 중…"
-- 일러스트와 그림 속 색(살구색·남색 등)은 **여기에서만** 써요. 다른 화면·버튼에는 가져가지 않아요
+- 일러스트와 그림 속 색(여우색·크림색·남색 등)은 **여기에서만** 써요. 다른 화면·버튼에는 가져가지 않아요
 
 ### 3-9. 운동 달력 (2026-12-25)
 - 닫힌 상태: 홈 맨 위 **이번 주 7일 줄**(`components/week-strip.tsx`, `bg-card`). 누르면 `/calendar`

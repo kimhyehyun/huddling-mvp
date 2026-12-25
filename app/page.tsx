@@ -25,6 +25,12 @@ function partSummary(cards: CardRow[]): string {
   return `${cards.length}장 · ${resting > 0 ? `${resting}개 쉬는 중` : "다 했어요"}`;
 }
 
+// 화면 캡처에 주소가 그대로 남지 않게 가려요: "abcdef@naver.com" → "abc**@naver.com"
+function maskEmail(email: string): string {
+  const [name, domain] = email.split("@");
+  return `${name.slice(0, 3)}**@${domain}`;
+}
+
 // 홈의 부위 버튼. summary가 없으면(읽기 실패, 카드 0장) 이름만 보여요.
 function PartLink({
   href,
@@ -134,7 +140,9 @@ async function HomeContent() {
       </Button>
 
       <div className="flex flex-col items-center gap-1">
-        <p className="text-caption text-muted-foreground">{user.email}</p>
+        <p className="text-caption text-muted-foreground">
+          {user.email && maskEmail(user.email)}
+        </p>
         <form action={signOut}>
           <Button
             type="submit"
